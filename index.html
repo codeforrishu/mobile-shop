@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Shop</title>
+  <style>
+    /* Mobile-first responsive styles */
+    :root {
+      --accent: #0b74de;
+      --accent-2: #0764b8;
+      --muted: #666;
+      --bg: #f7f7f9;
+      --card: #ffffff;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      font-family: Segoe UI, Roboto, Arial, sans-serif;
+      margin: 0;
+      background: var(--bg);
+      color: #222;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1000px; margin: 0 auto; padding: 1rem; }
+
+    /* Header */
+    .site-header {
+      background: #fff;
+      border-bottom: 1px solid #e6e6e6;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .site-header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo { margin: 0; font-size: 1.15rem; color: var(--accent); font-weight: 700; }
+    .nav { display: flex; align-items: center; }
+    .nav a {
+      margin-left: 1rem;
+      color: var(--muted);
+      text-decoration: none;
+      padding: .35rem .5rem;
+      border-radius: 6px;
+    }
+    .nav a:hover { color: var(--accent); background: rgba(11,116,222,0.06); }
+
+    /* Hero */
+    .hero {
+      padding: 2.2rem 0;
+      text-align: center;
+      background: linear-gradient(180deg, #eaf4ff, transparent);
+    }
+    .hero h2 { margin: 0 0 .5rem; font-size: 1.6rem; }
+    .hero p {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: .6rem 1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(11,116,222,0.12);
+    }
+    .btn:hover { background: var(--accent-2); }
+    .btn.small { padding: .45rem .75rem; font-size: .95rem; }
+
+    /* Sections */
+    .products h3, .about h3, .contact h3 { margin-top: 1rem; margin-bottom: .4rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .card {
+      background: var(--card);
+      padding: 1rem;
+      border-radius: var(--radius);
+      box-shadow: 0 6px 18px rgba(12,23,40,0.04);
+      text-align: center;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(12,23,40,0.08); }
+    .card img { max-width: 100%; border-radius: 8px; }
+    .price { color: var(--accent); font-weight: 700; margin: .45rem 0; }
+    .desc { color: var(--muted); font-size: .95rem; margin-bottom: .6rem; }
+    .card .btn.small {
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      box-shadow: none;
+    }
+
+    /* Contact form */
+    .contact form {
+      display: grid;
+      gap: .6rem;
+      max-width: 520px;
+    }
+    input, textarea {
+      padding: .7rem;
+      border: 1px solid #e6e6e9;
+      border-radius: 8px;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 6px 18px rgba(11,116,222,0.08);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 1rem 0;
+      margin-top: 2.2rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    /* Responsive layout */
+    @media (min-width: 520px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 900px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+      .hero h2 { font-size: 2rem; }
+    }
+
+    /* Utility */
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="logo">Mobile Shop</h1>
+      <nav class="nav">
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="container">
+      <h2>Welcome to Mobile Shop</h2>
+      <p>Discover the latest mobile phones and accessories at unbeatable prices. Quality products and excellent service for all your mobile needs.</p>
+      <a href="#products" class="btn">Shop Now</a>
+    </div>
+  </section>
+
+  <section id="products" class="products">
+    <div class="container">
+      <h3>Featured Products</h3>
+      <div class="grid">
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200?text=iPhone+13" alt="iPhone 13">
+          <h4>iPhone 13</h4>
+          <p class="price">$999</p>
+          <p class="desc">A15 Bionic chip, 12MP camera, 5G connectivity.</p>
+          <a href="#" class="btn small">Buy Now</a>
+        </div>
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200?text=Samsung+Galaxy+S22" alt="Samsung Galaxy S22">
+          <h4>Samsung Galaxy S22</h4>
+          <p class="price">$899</p>
+          <p class="desc">Snapdragon 8 Gen 1, 50MP camera, 120Hz display.</p>
+          <a href="#" class="btn small">Buy Now</a>
+        </div>
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200?text=Google+Pixel+6" alt="Google Pixel 6">
+          <h4>Google Pixel 6</h4>
+          <p class="price">$799</p>
+          <p class="desc">Pure Android experience, Google Tensor chip, 50MP camera.</p>
+          <a href="#" class="btn small">Buy Now</a>
+        </div>
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200?text=Mobile+Accessories" alt="Mobile Accessories">
+          <h4>Mobile Accessories</h4>
+          <p class="price">$49</p>
+          <p class="desc">Cases, chargers, screen protectors, and more.</p>
+          <a href="#" class="btn small">Buy Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="container">
+      <h3>About Us</h3>
+      <p>We are a leading mobile shop offering the latest smartphones, accessories, and repair services. Visit us for the best deals and expert advice on all your mobile needs.</p>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="container">
+      <h3>Contact Us</h3>
+      <form id="contactForm">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Mobile Shop. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Small JS for contact form and dynamic year
+    document.addEventListener('DOMContentLoaded', function() {
+      const year = document.getElementById('year');
+      if (year) year.textContent = new Date().getFullYear();
+
+      const form = document.getElementById('contactForm');
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const name = form.name.value.trim();
+          const email = form.email.value.trim();
+          const message = form.message.value.trim();
+          if (!name || !email || !message) {
+            alert('Please fill all fields.');
+            return;
+          }
+          // Simulate sending
+          alert('Thanks, ' + name + '! Your message was received.');
+          form.reset();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
